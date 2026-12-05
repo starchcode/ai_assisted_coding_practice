@@ -33,6 +33,7 @@ Help me practice for AI-assisted coding interviews: create practice interviews/p
 - `MEMORY.md` — lessons from my feedback. Read before every job. Private, git-ignored.
 - `.claude/skills/create_interview/SKILL.md` — the `/create_interview` skill.
 - `output/` — projects built by `/create_interview`. Contents are git-ignored (only the folder is kept). Each is a folder named `YYYYMMDD_<name>_<N>` (N = nth project that day, e.g. `20261121_api_nodejs_1`).
+- `output/algo/` — general algorithm practice (Python), not a dated project. Work in `_inbox/<name>.py` + `test_<name>.py`; `python3 watch.py` re-runs the saved algo and its tests. When solved, move both files to `output/algo/<type>/` (string, bfs, two_pointers...). See `output/algo/README.md`; problems and their status are in `output/algo/problems_list.md`.
 - `.claude/skills/ai_assist/SKILL.md` — the `/ai_assist` skill: helps me solve one chosen problem in `output/`, only edits inside that folder (enforced by `.claude/hooks/ai_assist_guard.py`), and updates my scores.
 - `.claude/hooks/ai_assist_guard.py` — guard hook for `/ai_assist`. `.claude/ai_assist_scope.txt` holds the selected folder (git-ignored).
 - `.claude/skills/teach_me/SKILL.md` — the `/teach_me` skill: teaches me step by step (I write the code).
