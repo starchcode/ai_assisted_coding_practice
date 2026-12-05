@@ -6,3 +6,5 @@ MEMORY.md
 output/*
 !output/.gitkeep
 .claude/settings.json
+# private teaching notes, preferences and history (/teach_me)
+teaching/

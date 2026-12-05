@@ -9,6 +9,7 @@ A Claude Code agent that builds practice projects for AI-assisted coding intervi
 - 📝 **Built-in README per project**: up to 5 questions that get progressively harder, plus how to run it and its tests.
 - 🐞 **Flexible formats**: a starter project to build on, a full project with hidden bugs, or just the algorithm question you provide.
 - 🤝 **`/ai_assist`**: pick a project and work with a normal AI coding assistant, locked to that project's folder.
+- 🎓 **`/teach_me`**: you write the code, it explains, checks and repeats until you remember it, and adapts to how you like to learn.
 - 📈 **Progress tracking**: scores from 0 to 10 for each concept, updated as you improve.
 - 🔒 **Private by default**: personal notes, memory and generated projects are git-ignored.
 
@@ -20,11 +21,12 @@ A Claude Code agent that builds practice projects for AI-assisted coding intervi
 2. [How it works](#how-it-works)
 3. [`/create_interview`](#create_interview)
 4. [`/ai_assist`](#ai_assist)
-5. [Progress tracking](#progress-tracking)
-6. [Project structure](#project-structure)
-7. [Privacy and git](#privacy-and-git)
-8. [Rules the agent follows](#rules-the-agent-follows)
-9. [Customizing](#customizing)
+5. [`/teach_me`](#teach_me)
+6. [Progress tracking](#progress-tracking)
+7. [Project structure](#project-structure)
+8. [Privacy and git](#privacy-and-git)
+9. [Rules the agent follows](#rules-the-agent-follows)
+10. [Customizing](#customizing)
 
 ### Quick start
 
@@ -62,6 +64,17 @@ Your regular AI coding assistant, scoped to one practice project.
 - **Enforced by a guard hook** (`.claude/hooks/ai_assist_guard.py`) that blocks file edits outside the selected folder. The only exception is the score file. Shell commands are checked on a best-effort basis.
 - **Updates your scores** in `about_me/what_to_improve.md` when you finish a question or session.
 
+### `/teach_me`
+
+A teacher for learning a language or topic, for example before a test where you can't search.
+
+- **You write the code.** It explains one concept at a time, checks your work, then goes harder.
+- **Repeats** weak material until you get it right from memory more than once.
+- **Adapts:** it saves how you like to be taught and suggests other ways when something isn't sticking.
+- **Keeps its own private records** in `teaching/`: preferences, dated lesson history and areas to improve.
+
+Use it on a lesson project in `output/`: `/teach_me output/<folder>`.
+
 ### Progress tracking
 
 `about_me/what_to_improve.md` lists concepts you struggle with, each with a score from 0 to 10 (10 means you know it well). Scores start low and rise as you show you understand a concept. `/create_interview` uses it to tailor suggestions, and `/ai_assist` updates it.
@@ -75,19 +88,21 @@ Your regular AI coding assistant, scoped to one practice project.
 ├── MEMORY.md                  # lessons from your feedback (git-ignored)
 ├── about_me/                  # your private notes and scores (git-ignored)
 │   └── what_to_improve.md
+├── teaching/                  # /teach_me preferences and history (git-ignored)
 ├── reference_files/           # your uploaded questions and files (read-only)
 ├── output/                    # generated projects (contents git-ignored)
 │   └── YYYYMMDD_<name>_<N>/
 └── .claude/
     ├── skills/
     │   ├── create_interview/SKILL.md
-    │   └── ai_assist/SKILL.md
+    │   ├── ai_assist/SKILL.md
+    │   └── teach_me/SKILL.md
     └── hooks/ai_assist_guard.py
 ```
 
 ### Privacy and git
 
-Git-ignored: `about_me/`, `MEMORY.md`, the contents of `output/` (the folder itself is kept), and `.claude/ai_assist_scope.txt`. Nothing personal is stored in `CLAUDE.md`.
+Git-ignored: `about_me/`, `teaching/`, `MEMORY.md`, the contents of `output/` (the folder itself is kept), and `.claude/ai_assist_scope.txt`. Nothing personal is stored in `CLAUDE.md`.
 
 ### Rules the agent follows
 
