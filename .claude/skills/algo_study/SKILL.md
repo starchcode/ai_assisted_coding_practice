@@ -56,7 +56,14 @@ Copy it back to `_inbox/` with a fresh stub and tests skipped except the first.
 The old solution stays in its folder. Don't show it to me.
 
 ## Naming and entries
-- `<name>`: lowercase with underscores, e.g. `longest_substring`.
+- `<name>` is the same everywhere in this skill: `YYYYMMDD_<problem>`, lowercase with underscores.
+  - `YYYYMMDD` = the day the problem is added. Moving it to its type folder keeps the name.
+  - From LeetCode: `YYYYMMDD_lc_<number>_<problem>`, e.g. `20261207_lc_1456_max_vowels`.
+    If I don't give the number, ask. Not from LeetCode: no `lc`, e.g. `20261207_longest_substring`.
+  - A redo (flow E) gets today's date.
+- Files are `<name>.py` and `test_<name>.py`. A name starting with a digit can't be used in an
+  `import` statement, so tests load it with `importlib.import_module("<name>")`.
+- Function and class names inside the file have no date.
 - `problems_list.md`: a table row (name, type, status) and a short section with the task,
   examples, rules and test file path.
 
