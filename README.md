@@ -8,6 +8,7 @@ A Claude Code agent that builds practice projects for AI-assisted coding intervi
 - 🧩 **Tailored to you**: suggestions and problems are shaped by the concepts you struggle with.
 - 📝 **Built-in README per project**: up to 5 questions that get progressively harder, plus how to run it and its tests.
 - 🐞 **Flexible formats**: a starter project to build on, a full project with hidden bugs, or just the algorithm question you provide.
+- 🧮 **`/algo_study`**: create or save algorithm problems, with tests, sorted by technique so you can revisit them.
 - 🤝 **`/ai_assist`**: pick a project and work with a normal AI coding assistant, locked to that project's folder.
 - 🎓 **`/teach_me`**: you write the code, it explains, checks and repeats until you remember it, and adapts to how you like to learn.
 - 📈 **Progress tracking**: scores from 0 to 10 for each concept, updated as you improve.
@@ -22,11 +23,12 @@ A Claude Code agent that builds practice projects for AI-assisted coding intervi
 3. [`/create_interview`](#create_interview)
 4. [`/ai_assist`](#ai_assist)
 5. [`/teach_me`](#teach_me)
-6. [Progress tracking](#progress-tracking)
-7. [Project structure](#project-structure)
-8. [Privacy and git](#privacy-and-git)
-9. [Rules the agent follows](#rules-the-agent-follows)
-10. [Customizing](#customizing)
+6. [`/algo_study`](#algo_study)
+7. [Progress tracking](#progress-tracking)
+8. [Project structure](#project-structure)
+9. [Privacy and git](#privacy-and-git)
+10. [Rules the agent follows](#rules-the-agent-follows)
+11. [Customizing](#customizing)
 
 ### Quick start
 
@@ -75,6 +77,16 @@ A teacher for learning a language or topic, for example before a test where you 
 
 Use it on a lesson project in `output/`: `/teach_me output/<folder>`.
 
+### `/algo_study`
+
+Algorithm practice in Python, kept in `output/algo/`.
+
+- **New problem** (yours, or ask for one): a stub and tests go to `_inbox/`, with tests enabled one at a time.
+- **Already solved:** send the solution and it writes tests and files it straight into its technique folder (for example `sliding_window/`).
+- **Solved in `_inbox/`:** it checks all tests pass, then moves the files.
+- **Redo** an old problem from a fresh stub.
+- **Notes weak spots** in `teaching/`, which `/teach_me` uses.
+
 ### Progress tracking
 
 `about_me/what_to_improve.md` lists concepts you struggle with, each with a score from 0 to 10 (10 means you know it well). Scores start low and rise as you show you understand a concept. `/create_interview` uses it to tailor suggestions, and `/ai_assist` updates it.
@@ -96,6 +108,7 @@ Use it on a lesson project in `output/`: `/teach_me output/<folder>`.
     ├── skills/
     │   ├── create_interview/SKILL.md
     │   ├── ai_assist/SKILL.md
+    │   ├── algo_study/SKILL.md
     │   └── teach_me/SKILL.md
     └── hooks/ai_assist_guard.py
 ```
